@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fjäll Green Tech | Advanced PropTech & Construction</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Fonts: Manrope for an ultra-premium, architectural tech feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #0B0F19; /* Deep tech dark mode base */
+            color: #111827;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        ::selection {
+            background-color: #5CE5B4;
+            color: #000;
+        }
+        
+        /* Sleek PropTech Bento Grid Borders */
+        .bento-grid {
+            display: grid;
+            gap: 1px;
+            background-color: rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .dark .bento-grid {
+            background-color: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .bento-item {
+            background-color: #ffffff;
+            transition: all 0.4s ease;
+        }
+        .dark .bento-item {
+            background-color: #0B0F19;
+        }
+        .bento-item:hover {
+            background-color: #FAFAFA;
+        }
+        .dark .bento-item:hover {
+            background-color: #111827;
+        }
+
+        /* Tech Glows */
+        .tech-glow {
+            box-shadow: 0 0 40px rgba(92, 229, 180, 0.15);
+        }
+        
+        /* Hide scrollbar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden text-gray-900 bg-white">
+
+    <!-- Navigation (Glassmorphism PropTech Style) -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 bg-black/10 backdrop-blur-lg border-b border-white/10">
+        <div class="container mx-auto px-6 lg:px-12 flex justify-between items-center h-20">
+            
+            <!-- Logo -->
+            <div class="flex items-center gap-2 cursor-pointer z-50">
+                <h1 class="text-xl md:text-2xl font-extrabold tracking-tighter uppercase flex flex-col leading-none">
+                    <span id="logo-text" class="text-white transition-colors duration-300">FJÄLL</span>
+                    <span class="text-[#5CE5B4] text-[0.6rem] tracking-[0.25em] font-bold mt-1">GREEN TECH</span>
+                </h1>
+            </div>
+
+            <!-- Desktop Nav -->
+            <div class="hidden lg:flex items-center space-x-8 text-sm font-semibold tracking-wide">
+                <a href="#story" class="desktop-link text-white/80 hover:text-[#5CE5B4] transition-colors lang-switch" data-en="Our Story" data-id="Cerita Kami">Our Story</a>
+                <a href="#indonesia-hub" class="desktop-link text-white/80 hover:text-[#5CE5B4] transition-colors lang-switch" data-en="Philosophy" data-id="Filosofi">Philosophy</a>
+                <a href="#advantage" class="desktop-link text-white/80 hover:text-[#5CE5B4] transition-colors lang-switch" data-en="Advantage" data-id="Keunggulan">Advantage</a>
+                <a href="#technology" class="desktop-link text-white/80 hover:text-[#5CE5B4] transition-colors lang-switch" data-en="Technology" data-id="Teknologi">Technology</a>
+                <a href="#solutions" class="desktop-link text-white/80 hover:text-[#5CE5B4] transition-colors lang-switch" data-en="Solutions" data-id="Solusi">Solutions</a>
+                
+                <div id="nav-divider" class="w-px h-5 bg-white/20 mx-2 transition-colors duration-300"></div>
+                
+                <!-- Language Toggle -->
+                <div class="flex items-center gap-2 bg-white/5 rounded-full px-3 py-1.5 border border-white/10" id="lang-container">
+                    <button onclick="setLang('en')" class="lang-btn text-[#5CE5B4] hover:text-white transition-colors text-xs" data-lang="en">EN</button>
+                    <span class="text-white/30 text-xs">|</span>
+                    <button onclick="setLang('id')" class="lang-btn text-white/50 hover:text-white transition-colors text-xs" data-lang="id">ID</button>
+                </div>
+
+                <a href="#contact" id="contact-btn" class="px-6 py-2.5 rounded-full transition-all duration-300 bg-[#5CE5B4] text-gray-900 hover:bg-white tech-glow lang-switch" data-en="Contact Us" data-id="Hubungi Kami">
+                    Contact Us
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="lg:hidden z-50 p-2 text-white focus:outline-none transition-colors duration-300">
+                <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-[#0B0F19]/95 backdrop-blur-2xl flex-col items-center justify-center space-y-8 z-40 px-6 text-center opacity-0 pointer-events-none transition-opacity duration-300 flex hidden">
+            <a href="#story" class="mobile-link text-3xl font-light text-white lang-switch" data-en="Our Story" data-id="Cerita Kami">Our Story</a>
+            <a href="#indonesia-hub" class="mobile-link text-3xl font-light text-white lang-switch" data-en="Philosophy" data-id="Filosofi">Philosophy</a>
+            <a href="#advantage" class="mobile-link text-3xl font-light text-white lang-switch" data-en="Advantage" data-id="Keunggulan">Advantage</a>
+            <a href="#technology" class="mobile-link text-3xl font-light text-white lang-switch" data-en="Technology" data-id="Teknologi">Technology</a>
+            <a href="#solutions" class="mobile-link text-3xl font-light text-white lang-switch" data-en="Solutions" data-id="Solusi">Solutions</a>
+            
+            <div class="flex items-center gap-4 mt-4">
+                <button onclick="setLang('en'); toggleMenu();" class="text-xl font-medium lang-btn text-[#5CE5B4]" data-lang="en">English</button>
+                <span class="text-white/30">|</span>
+                <button onclick="setLang('id'); toggleMenu();" class="text-xl font-medium lang-btn text-white/50" data-lang="id">Indonesia</button>
+            </div>
+
+            <a href="#contact" class="mobile-link mt-8 px-10 py-4 rounded-full text-gray-900 font-bold text-lg w-full max-w-xs bg-[#5CE5B4] lang-switch" data-en="Contact Us" data-id="Hubungi Kami">
+                Contact Us
+            </a>
+        </div>
+    </nav>
+
+    <!-- CHAPTER 1: THE HOOK (PropTech Cinematic Hero) -->
+    <section class="relative h-[100svh] min-h-[600px] md:min-h-[700px] flex items-center justify-center overflow-hidden bg-[#0B0F19]">
+        <div class="absolute inset-0">
+            <img 
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80" 
+                alt="Modern Modular Architecture" 
+                class="w-full h-full object-cover opacity-60 mix-blend-luminosity scale-105 animate-[pulse_40s_ease-in-out_infinite_alternate]"
+            />
+            <div class="absolute inset-0 bg-gradient-to-b from-[#0B0F19]/80 via-transparent to-[#0B0F19]"></div>
+            
+            <!-- Tech Grid Overlay -->
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PG1hdGggZD0iTTAgMGg0MHY0MEgweiIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik0wIDM5LjVoNDBWMHptMzkuNSAwVjBIMHoiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIi8+PC9zdmc+')] opacity-50"></div>
+        </div>
+        
+        <div class="relative z-10 w-full px-6 lg:px-12 flex flex-col items-center text-center mt-16">
+            <div class="max-w-5xl mx-auto flex flex-col items-center">
+                <div class="inline-flex items-center gap-3 mb-6 px-4 py-2 rounded-full border border-[#5CE5B4]/30 bg-[#5CE5B4]/5 backdrop-blur-sm">
+                    <span class="w-2 h-2 rounded-full bg-[#5CE5B4] animate-pulse"></span>
+                    <span class="text-[#5CE5B4] font-semibold tracking-[0.2em] uppercase text-[10px] md:text-xs lang-switch" data-en="A New Era of Construction" data-id="Era Baru Konstruksi">A New Era of Construction</span>
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl md:text-7xl lg:text-[7rem] font-light text-white leading-[1.1] md:leading-[1.05] tracking-tight mb-6 md:mb-8 lang-switch" data-en="Precision Engineered.<br/>Sustainably Built." data-id="Konstruksi Presisi.<br/>Ramah Lingkungan.">
+                    Precision Engineered.<br/>Sustainably Built.
+                </h1>
+                
+                <p class="text-sm sm:text-base md:text-xl text-gray-400 font-light max-w-2xl mx-auto mb-10 md:mb-12 leading-relaxed px-2 sm:px-0 lang-switch" data-en="Redefining the global built environment through rapid, resilient, and eco-conscious modular architecture." data-id="Mendefinisikan ulang lingkungan binaan global melalui arsitektur modular yang cepat, tangguh, dan berkelanjutan.">
+                    Redefining the global built environment through rapid, resilient, and eco-conscious modular architecture.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+                    <a href="#solutions" class="group w-full sm:w-auto px-8 py-4 rounded-full text-[#0B0F19] font-bold text-sm tracking-wide transition-all duration-300 flex items-center justify-center gap-3 bg-[#5CE5B4] tech-glow">
+                        <span class="lang-switch" data-en="Explore Solutions" data-id="Jelajahi Solusi">Explore Solutions</span> <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAPTER 2: THE STORY & CHALLENGE (Light, Crisp, Data-Driven) -->
+    <section id="story" class="py-24 md:py-32 bg-white">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-2 mb-6">
+                        <div class="w-8 h-[1px] bg-[#4B8B82]"></div>
+                        <span class="text-[#4B8B82] text-xs font-bold uppercase tracking-widest lang-switch" data-en="The Global Challenge" data-id="Tantangan Global">The Global Challenge</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl lg:text-6xl font-light text-gray-900 leading-[1.1] tracking-tight mb-8 lang-switch" data-en="We cannot build the future with <span class='font-bold text-[#4B8B82]'>tools of the past.</span>" data-id="Kita tidak bisa membangun masa depan dengan <span class='font-bold text-[#4B8B82]'>alat masa lalu.</span>">
+                        We cannot build the future with <span class="font-bold text-[#4B8B82]">tools of the past.</span>
+                    </h2>
+                    <p class="text-lg text-gray-600 font-light leading-relaxed mb-6 lang-switch" data-en="Traditional construction is slow, structurally heavy, and environmentally damaging. Meanwhile, the world faces a critical housing shortage that demands a scalable answer." data-id="Konstruksi tradisional lambat, berat secara struktural, dan merusak lingkungan. Sementara itu, dunia menghadapi kekurangan perumahan yang kritis yang membutuhkan jawaban berskala besar.">
+                        Traditional construction is slow, structurally heavy, and environmentally damaging. Meanwhile, the world faces a critical housing shortage that demands a scalable answer.
+                    </p>
+                    <p class="text-sm text-gray-500 font-light leading-relaxed lang-switch" data-en="With an estimated 1.6 billion people lacking adequate housing globally—and a 13 million unit shortfall in Indonesia alone—Fjäll was founded to disrupt the status quo. We combine advanced material science with precision modular manufacturing." data-id="Dengan perkiraan 1,6 miliar orang yang tidak memiliki perumahan yang layak secara global—dan kekurangan 13 juta unit di Indonesia—Fjäll didirikan untuk mendisrupsi status quo. Kami menggabungkan ilmu material canggih dengan manufaktur modular presisi.">
+                        With an estimated 1.6 billion people lacking adequate housing globally—and a 13 million unit shortfall in Indonesia alone—Fjäll was founded to disrupt the status quo. We combine advanced material science with precision modular manufacturing.
+                    </p>
+                </div>
+                
+                <!-- Data Bento Box -->
+                <div class="bento-grid grid-cols-2 rounded-3xl overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.05)]">
+                    <div class="bento-item p-6 md:p-10 flex flex-col justify-center text-center">
+                        <h3 class="text-4xl md:text-5xl font-light text-gray-900 mb-1 md:mb-2">1.6B</h3>
+                        <p class="text-[9px] md:text-[10px] text-gray-400 font-bold uppercase tracking-widest lang-switch" data-en="Global Need" data-id="Kebutuhan Global">Global Need</p>
+                    </div>
+                    <div class="bento-item p-6 md:p-10 flex flex-col justify-center text-center">
+                        <h3 class="text-4xl md:text-5xl font-light text-[#5CE5B4] mb-1 md:mb-2">13M</h3>
+                        <p class="text-[9px] md:text-[10px] text-gray-400 font-bold uppercase tracking-widest lang-switch" data-en="Indonesia Shortfall" data-id="Kekurangan Indonesia">Indonesia Shortfall</p>
+                    </div>
+                    <div class="bento-item p-6 md:p-10 flex flex-col justify-center text-center col-span-2 bg-[#0B0F19] hover:bg-[#111827]">
+                        <h3 class="text-5xl md:text-6xl font-light text-white mb-1 md:mb-2">635K</h3>
+                        <p class="text-[9px] md:text-[10px] text-[#5CE5B4] font-bold uppercase tracking-widest lang-switch" data-en="Fjäll Initial Target" data-id="Target Awal Fjäll">Fjäll Initial Target</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAPTER 2.5: THE PHILOSOPHY (Indonesia Hub) -->
+    <section id="indonesia-hub" class="py-24 md:py-32 bg-[#0B0F19] text-white relative overflow-hidden">
+        <!-- Subtle factory/architectural background -->
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1504307651254-35680f10fa3e?auto=format&fit=crop&w=2000&q=80')] opacity-[0.07] mix-blend-luminosity object-cover"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0B0F19] via-[#0B0F19]/90 to-transparent"></div>
+        
+        <div class="container mx-auto px-6 lg:px-12 relative z-10">
+            <div class="max-w-4xl">
+                <div class="inline-flex items-center gap-2 mb-8">
+                    <div class="w-8 h-[1px] bg-[#5CE5B4]"></div>
+                    <span class="text-[#5CE5B4] text-xs font-bold uppercase tracking-widest lang-switch" data-en="Our Philosophy" data-id="Filosofi Kami">Our Philosophy</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-light text-white leading-[1.1] tracking-tight mb-8 lang-switch" data-en="Fjäll Green Tech for the <span class='font-bold text-[#5CE5B4]'>global market.</span>" data-id="Fjäll Green Tech untuk <span class='font-bold text-[#5CE5B4]'>pasar global.</span>">
+                    Fjäll Green Tech for the <span class="font-bold text-[#5CE5B4]">global market.</span>
+                </h2>
+                <p class="text-xl md:text-3xl text-gray-300 font-light leading-relaxed mb-8 lang-switch" data-en="We are building the central hub for modular manufacturing for the global market." data-id="Kami sedang membangun pusat manufaktur modular untuk pasar global.">
+                    We are building the central hub for modular manufacturing for the global market.
+                </p>
+                <div class="space-y-6">
+                    <p class="text-base text-gray-400 font-light leading-relaxed lang-switch" data-en="True sustainability is rooted in the soil it grows from. By sourcing our materials locally and establishing our manufacturing core deep within Indonesia, we are doing more than engineering buildings—we are elevating a nation." data-id="Keberlanjutan sejati berakar dari tanah tempatnya tumbuh. Dengan mengambil sumber material lokal dan mendirikan pusat manufaktur kami di Indonesia, kami melakukan lebih dari sekadar merancang bangunan—kami mengangkat martabat bangsa.">
+                        True sustainability is rooted in the soil it grows from. By sourcing our materials locally and establishing our manufacturing core deep within Indonesia, we are doing more than engineering buildings—we are elevating a nation.
+                    </p>
+                    <p class="text-base text-gray-400 font-light leading-relaxed lang-switch" data-en="We harness local ingenuity to create a sustainable economic engine that empowers local communities. Every Fjäll structure exported to the world carries the spirit, craftsmanship, and resilience of Indonesia, proving that the future of green technology is proudly <span class='text-white font-medium'>'Sourced in Indonesia'</span>." data-id="Kami memanfaatkan kecerdikan lokal untuk menciptakan mesin ekonomi berkelanjutan yang memberdayakan masyarakat. Setiap struktur Fjäll yang diekspor membawa semangat, keahlian, dan ketangguhan Indonesia, membuktikan bahwa masa depan teknologi hijau dengan bangga <span class='text-white font-medium'>'Bersumber dari Indonesia'</span>.">
+                        We harness local ingenuity to create a sustainable economic engine that empowers local communities. Every Fjäll structure exported to the world carries the spirit, craftsmanship, and resilience of Indonesia, proving that the future of green technology is proudly <span class='text-white font-medium'>'Sourced in Indonesia'</span>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAPTER 3: THE ADVANTAGE (Bento Grid Style) -->
+    <section id="advantage" class="py-24 bg-[#FAFAFA]">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="max-w-3xl mb-16">
+                <h2 class="text-4xl font-light text-gray-900 tracking-tight mb-4 lang-switch" data-en="The Fjäll <span class='font-bold'>Advantage</span>" data-id="Keunggulan <span class='font-bold'>Fjäll</span>">
+                    The Fjäll <span class="font-bold">Advantage</span>
+                </h2>
+                <p class="text-gray-500 text-lg font-light lang-switch" data-en="Uncompromising quality meets sustainable innovation. Engineered to outlast and outperform." data-id="Kualitas tanpa kompromi berpadu dengan inovasi berkelanjutan. Dirancang untuk bertahan lebih lama dan berkinerja lebih baik.">
+                    Uncompromising quality meets sustainable innovation. Engineered to outlast and outperform.
+                </p>
+            </div>
+
+            <div class="bento-grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 rounded-3xl overflow-hidden shadow-sm">
+                <!-- Feature 1 -->
+                <div class="bento-item p-6 lg:p-10">
+                    <div class="w-10 h-10 rounded-lg bg-gray-50 flex items-center justify-center text-[#4B8B82] mb-6 border border-gray-100">
+                        <i data-lucide="shield" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2 lang-switch" data-en="Seismic Proof" data-id="Tahan Gempa">Seismic Proof</h3>
+                    <p class="text-gray-500 text-sm font-light leading-relaxed lang-switch" data-en="Engineered to absorb kinetic energy and maintain structural integrity during extreme seismic activity." data-id="Dirancang untuk menyerap energi kinetik dan menjaga integritas struktural selama aktivitas seismik yang ekstrem.">Engineered to absorb kinetic energy and maintain structural integrity during extreme seismic activity.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="bento-item p-6 lg:p-10">
+                    <div class="w-10 h-10 rounded-lg bg-gray-50 flex items-center justify-center text-[#4B8B82] mb-6 border border-gray-100">
+                        <i data-lucide="droplet" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2 lang-switch" data-en="Waterproof" data-id="Tahan Air">Waterproof</h3>
+                    <p class="text-gray-500 text-sm font-light leading-relaxed lang-switch" data-en="Advanced monolithic barriers preventing water ingress, ensuring longevity in harsh climates." data-id="Penghalang monolitik canggih mencegah masuknya air, memastikan umur panjang di iklim yang keras.">Advanced monolithic barriers preventing water ingress, ensuring longevity in harsh climates.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="bento-item p-6 lg:p-10">
+                    <div class="w-10 h-10 rounded-lg bg-gray-50 flex items-center justify-center text-[#4B8B82] mb-6 border border-gray-100">
+                        <i data-lucide="flame" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2 lang-switch" data-en="Fireproof" data-id="Tahan Api">Fireproof</h3>
+                    <p class="text-gray-500 text-sm font-light leading-relaxed lang-switch" data-en="Proprietary PIR technology dramatically slows the spread of fire and reduces smoke emission." data-id="Teknologi PIR eksklusif secara dramatis memperlambat penyebaran api dan mengurangi emisi asap.">Proprietary PIR technology dramatically slows the spread of fire and reduces smoke emission.</p>
+                </div>
+                <!-- Feature 4 -->
+                <div class="bento-item p-6 lg:p-10">
+                    <div class="w-10 h-10 rounded-lg bg-gray-50 flex items-center justify-center text-[#4B8B82] mb-6 border border-gray-100">
+                        <i data-lucide="wind" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2 lang-switch" data-en="Mould Resistant" data-id="Tahan Jamur">Mould Resistant</h3>
+                    <p class="text-gray-500 text-sm font-light leading-relaxed lang-switch" data-en="Breathable composite materials that naturally resist dampness and harmful mould proliferation." data-id="Bahan komposit bernapas yang secara alami menahan kelembapan dan perkembangbiakan jamur berbahaya.">Breathable composite materials that naturally resist dampness and harmful mould proliferation.</p>
+                </div>
+                <!-- Feature 5 -->
+                <div class="bento-item p-6 lg:p-10">
+                    <div class="w-10 h-10 rounded-lg bg-gray-50 flex items-center justify-center text-[#4B8B82] mb-6 border border-gray-100">
+                        <i data-lucide="clock" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2 lang-switch" data-en="Rapid Assembly" data-id="Perakitan Cepat">Rapid Assembly</h3>
+                    <p class="text-gray-500 text-sm font-light leading-relaxed lang-switch" data-en="Massive reductions in build time through precision off-site manufacturing and simple on-site integration." data-id="Pengurangan besar-besaran dalam waktu pembangunan melalui manufaktur off-site presisi dan integrasi on-site sederhana.">Massive reductions in build time through precision off-site manufacturing and simple on-site integration.</p>
+                </div>
+                <!-- Feature 6 -->
+                <div class="bento-item p-6 lg:p-10">
+                    <div class="w-10 h-10 rounded-lg bg-gray-50 flex items-center justify-center text-[#4B8B82] mb-6 border border-gray-100">
+                        <i data-lucide="leaf" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2 lang-switch" data-en="Sustainable" data-id="Berkelanjutan">Sustainable</h3>
+                    <p class="text-gray-500 text-sm font-light leading-relaxed lang-switch" data-en="Ultra-light materials translate to fewer shipments, lower transport costs, and drastically reduced CO2." data-id="Bahan yang sangat ringan berarti lebih sedikit pengiriman, biaya transportasi yang lebih rendah, dan emisi CO2 yang berkurang drastis.">Ultra-light materials translate to fewer shipments, lower transport costs, and drastically reduced CO2.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAPTER 4: TECHNOLOGY (Dark Mode PropTech Style) -->
+    <section id="technology" class="py-24 md:py-32 bg-[#0B0F19] text-white dark border-t border-white/5">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="mb-20">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#5CE5B4]/10 border border-[#5CE5B4]/20 text-[#5CE5B4] text-xs font-bold uppercase tracking-widest mb-6">
+                    <i data-lucide="cpu" class="w-3 h-3"></i> <span class="lang-switch" data-en="Proprietary Innovation" data-id="Inovasi Eksklusif">Proprietary Innovation</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-light tracking-tight mb-4 lang-switch" data-en="Engineered for the <span class='font-bold'>future.</span>" data-id="Dirancang untuk <span class='font-bold'>masa depan.</span>">
+                    Engineered for the <span class="font-bold">future.</span>
+                </h2>
+                <p class="text-gray-400 text-lg font-light max-w-2xl lang-switch" data-en="Fundamentally changing the materials we build with." data-id="Secara mendasar mengubah material yang kita gunakan untuk membangun.">
+                    Fundamentally changing the materials we build with.
+                </p>
+            </div>
+
+            <!-- PIR 100 -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-32">
+                <div class="order-2 lg:order-1">
+                    <h3 class="text-3xl font-bold tracking-tight mb-6">PIR 100 <span class="font-light">Panels</span></h3>
+                    <p class="text-gray-400 text-lg font-light mb-8 leading-relaxed lang-switch" data-en="Our proprietary Polyisocyanurate (PIR) technology acts as an exceptional low-moisture barrier, but its standout differentiator is its unparalleled resistance to elemental threats." data-id="Teknologi Polyisocyanurate (PIR) eksklusif kami bertindak sebagai penghalang kelembapan rendah yang luar biasa, dengan pembeda utamanya adalah ketahanan yang tak tertandingi terhadap ancaman cuaca.">
+                        Our proprietary Polyisocyanurate (PIR) technology acts as an exceptional low-moisture barrier, but its standout differentiator is its unparalleled resistance to elemental threats.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm flex items-start gap-4">
+                            <i data-lucide="shield-alert" class="w-5 h-5 text-[#5CE5B4] mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold text-white text-sm mb-1 lang-switch" data-en="Fire Suppression" data-id="Penekanan Api">Fire Suppression</h4>
+                                <p class="text-gray-400 font-light text-sm lang-switch" data-en="Dramatically slows the spread of fire compared to conventional materials." data-id="Secara dramatis memperlambat penyebaran api dibandingkan dengan bahan konvensional.">Dramatically slows the spread of fire compared to conventional materials.</p>
+                            </div>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm flex items-start gap-4">
+                            <i data-lucide="cloud-off" class="w-5 h-5 text-[#5CE5B4] mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold text-white text-sm mb-1 lang-switch" data-en="Reduced Smoke Emission" data-id="Pengurangan Emisi Asap">Reduced Smoke Emission</h4>
+                                <p class="text-gray-400 font-light text-sm lang-switch" data-en="Significantly reduces toxic smoke emitted during a fire event." data-id="Secara signifikan mengurangi asap beracun yang dipancarkan saat terjadi kebakaran.">Significantly reduces toxic smoke emitted during a fire event.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <div class="rounded-3xl overflow-hidden border border-white/10 relative">
+                        <img src="https://images.unsplash.com/photo-1581092335397-9583eb92d232?auto=format&fit=crop&w=1000&q=80" alt="PIR 100 Material detail" class="w-full h-auto opacity-80 mix-blend-luminosity" />
+                        <div class="absolute inset-0 bg-[#5CE5B4]/10 mix-blend-overlay"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BEMMELS -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div>
+                    <div class="rounded-3xl overflow-hidden border border-white/10 relative">
+                        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=80" alt="BEMMELS Engineered Steel Factory" class="w-full h-auto opacity-80 mix-blend-luminosity" />
+                        <div class="absolute inset-0 bg-[#5CE5B4]/10 mix-blend-overlay"></div>
+                        
+                        <div class="absolute bottom-4 right-4 md:bottom-6 md:right-6 bg-[#0B0F19]/90 backdrop-blur border border-white/10 px-4 py-3 md:px-5 md:py-4 rounded-2xl">
+                            <p class="text-[9px] md:text-[10px] text-gray-400 uppercase font-bold tracking-widest mb-1 lang-switch" data-en="Weight to Strength" data-id="Rasio Berat">Weight to Strength</p>
+                            <p class="text-xl md:text-2xl font-light text-white">1:20 <span class="font-bold text-[#5CE5B4]">Ratio</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-3xl font-bold tracking-tight mb-6">BEMMELS <span class="font-light">Volcanic Beams</span></h3>
+                    <p class="text-gray-400 text-lg font-light mb-6 leading-relaxed lang-switch" data-en="By combining specific advanced composites with Basalt volcanic rock fibre, we have engineered a non-corrosive structural beam that revolutionises modern load-bearing paradigms." data-id="Dengan menggabungkan komposit canggih tertentu dengan serat batuan vulkanik Basalt, kami merancang balok struktural non-korosif yang merevolusi paradigma penahan beban modern.">
+                        By combining specific advanced composites with Basalt volcanic rock fibre, we have engineered a non-corrosive structural beam that revolutionises modern load-bearing paradigms.
+                    </p>
+                    <p class="text-gray-500 font-light mb-8 text-sm lang-switch" data-en="These lighter beams drastically reduce logistics costs and CO2 emissions, achieving an incredible strength-to-weight ratio compared to traditional structural steel." data-id="Balok yang lebih ringan ini secara drastis mengurangi biaya logistik dan emisi CO2, mencapai rasio kekuatan-terhadap-berat yang luar biasa dibandingkan dengan baja struktural tradisional.">
+                        These lighter beams drastically reduce logistics costs and CO2 emissions, achieving an incredible strength-to-weight ratio compared to traditional structural steel.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="border border-white/10 bg-white/5 backdrop-blur-sm rounded-xl p-5">
+                            <h4 class="font-bold text-white text-sm mb-1 flex items-center gap-2">
+                                <i data-lucide="building-2" class="w-4 h-4 text-[#5CE5B4]"></i> <span class="lang-switch" data-en="Applications" data-id="Aplikasi">Applications</span>
+                            </h4>
+                            <p class="text-xs text-gray-400 font-light lang-switch" data-en="Steel beam replacement, high-rise ESG builds." data-id="Penggantian balok baja, bangunan bertingkat ESG.">Steel beam replacement, high-rise ESG builds.</p>
+                        </div>
+                        <div class="border border-white/10 bg-white/5 backdrop-blur-sm rounded-xl p-5">
+                            <h4 class="font-bold text-white text-sm mb-1 flex items-center gap-2">
+                                <i data-lucide="sun" class="w-4 h-4 text-[#5CE5B4]"></i> <span class="lang-switch" data-en="Solar Ready" data-id="Siap Surya">Solar Ready</span>
+                            </h4>
+                            <p class="text-xs text-gray-400 font-light lang-switch" data-en="Perfect base for mounting solar structures." data-id="Basis sempurna untuk memasang struktur panel surya.">Perfect base for mounting solar structures.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAPTER 5: SOLUTIONS (Interactive PropTech Cards) -->
+    <section id="solutions" class="py-24 bg-[#FAFAFA]">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div class="max-w-2xl">
+                    <h2 class="text-3xl md:text-4xl font-light text-gray-900 tracking-tight mb-4 lang-switch" data-en="Explore <span class='font-bold'>Our Solutions</span>" data-id="Jelajahi <span class='font-bold'>Solusi Kami</span>">
+                        Explore <span class="font-bold">Our Solutions</span>
+                    </h2>
+                    <p class="text-gray-500 text-lg font-light lang-switch" data-en="Click any tier below to view structural details, project range, and target market." data-id="Klik tingkat mana saja di bawah ini untuk melihat detail struktural, jangkauan proyek, dan target pasar.">
+                        Click any tier below to view structural details, project range, and target market.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Affordable -->
+                <div onclick="openModal('affordable')" class="cursor-pointer bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg flex flex-col group relative">
+                    <div class="absolute top-4 right-4 w-8 h-8 bg-white/90 backdrop-blur rounded-full flex items-center justify-center z-20 text-[#111827] opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </div>
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-bold text-gray-900 z-10 uppercase tracking-widest">High Volume</div>
+                        <img src="https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=600&q=80" alt="Mass Housing Build" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2 lang-switch" data-en="Affordable" data-id="Terjangkau">Affordable</h3>
+                        <p class="text-sm text-gray-500 font-light mb-6 flex-grow lang-switch" data-en="Addressing the global housing shortage with rapid deployment and uncompromising durability." data-id="Mengatasi kekurangan perumahan global dengan penyebaran cepat dan daya tahan tanpa kompromi.">Addressing the global housing shortage with rapid deployment and uncompromising durability.</p>
+                    </div>
+                </div>
+
+                <!-- Mid Range -->
+                <div onclick="openModal('midrange')" class="cursor-pointer bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg flex flex-col group relative">
+                    <div class="absolute top-4 right-4 w-8 h-8 bg-white/90 backdrop-blur rounded-full flex items-center justify-center z-20 text-[#111827] opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </div>
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-bold text-[#4B8B82] z-10 uppercase tracking-widest">Commercial</div>
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80" alt="Mid Range" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2 lang-switch" data-en="Mid-range" data-id="Menengah">Mid-range</h3>
+                        <p class="text-sm text-gray-500 font-light mb-6 flex-grow lang-switch" data-en="The equilibrium of architectural elegance and modular efficiency. Ideal for boutique accommodation." data-id="Keseimbangan antara keanggunan arsitektur dan efisiensi modular. Ideal untuk akomodasi butik.">The equilibrium of architectural elegance and modular efficiency. Ideal for boutique accommodation.</p>
+                    </div>
+                </div>
+
+                <!-- Luxury -->
+                <div onclick="openModal('luxury')" class="cursor-pointer bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg flex flex-col group relative">
+                    <div class="absolute top-4 right-4 w-8 h-8 bg-white/90 backdrop-blur rounded-full flex items-center justify-center z-20 text-[#111827] opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </div>
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute top-4 left-4 bg-[#111827]/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-bold text-white z-10 uppercase tracking-widest">Premium</div>
+                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=600&q=80" alt="Luxury" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2 lang-switch" data-en="Luxury" data-id="Mewah">Luxury</h3>
+                        <p class="text-sm text-gray-500 font-light mb-6 flex-grow lang-switch" data-en="Uncompromising luxury built with precision. Expansive floorplans for high-end real estate." data-id="Kemewahan tanpa kompromi yang dibangun dengan presisi. Denah luas untuk real estat kelas atas.">Uncompromising luxury built with precision. Expansive floorplans for high-end real estate.</p>
+                    </div>
+                </div>
+
+                <!-- Bespoke -->
+                <div onclick="openModal('bespoke')" class="cursor-pointer bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg flex flex-col group relative">
+                    <div class="absolute top-4 right-4 w-8 h-8 bg-white/90 backdrop-blur rounded-full flex items-center justify-center z-20 text-[#111827] opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </div>
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute top-4 left-4 bg-gradient-to-r from-[#5CE5B4] to-[#4B8B82] px-3 py-1 rounded-full text-[10px] font-bold text-gray-900 z-10 uppercase tracking-widest">Avant-Garde</div>
+                        <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=600&q=80" alt="Bespoke" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2 lang-switch" data-en="Bespoke" data-id="Khusus">Bespoke</h3>
+                        <p class="text-sm text-gray-500 font-light mb-6 flex-grow lang-switch" data-en="Pushing boundaries. Complex hybrid engineering for visionary structural concepts." data-id="Mendorong batasan. Rekayasa hibrida kompleks untuk konsep struktural visioner.">Pushing boundaries. Complex hybrid engineering for visionary structural concepts.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TRACTION LOGOS (Dark Strip) -->
+    <section class="py-16 bg-[#0B0F19] text-white border-y border-white/5">
+        <div class="container mx-auto px-6 lg:px-12 text-center">
+            <h3 class="text-2xl md:text-4xl font-light text-white mb-4 lang-switch" data-en="Changing years to weeks. Faster profit with purpose." data-id="Mengubah tahun menjadi minggu. Keuntungan lebih cepat dengan tujuan.">Changing years to weeks. Faster profit with purpose.</h3>
+            <p class="text-sm md:text-base font-bold tracking-widest text-[#5CE5B4] uppercase mb-8 lang-switch" data-en="Built to last the next generations." data-id="Dibangun untuk bertahan lintas generasi.">Built to last the next generations.</p>
+            
+            <p class="text-gray-400 text-sm md:text-base font-light max-w-3xl mx-auto mb-12 leading-relaxed lang-switch" data-en="Where traditional construction disrupts environments and takes years to complete, Fjäll integrates seamlessly. We are transforming untouched landscapes into thriving, sustainable communities in a matter of weeks—preserving natural beauty while delivering uncompromising resilience." data-id="Di mana konstruksi tradisional merusak lingkungan dan memakan waktu bertahun-tahun untuk diselesaikan, Fjäll berintegrasi dengan mulus. Kami mengubah lanskap yang belum tersentuh menjadi komunitas yang berkembang dan berkelanjutan dalam hitungan minggu—melestarikan keindahan alam sambil memberikan ketahanan tanpa kompromi.">
+                Where traditional construction disrupts environments and takes years to complete, Fjäll integrates seamlessly. We are transforming untouched landscapes into thriving, sustainable communities in a matter of weeks—preserving natural beauty while delivering uncompromising resilience.
+            </p>
+
+            <p class="text-[10px] font-bold tracking-widest text-gray-500 uppercase mb-6 lang-switch" data-en="Trusted by visionaries & developers" data-id="Dipercaya oleh visioner & pengembang">Trusted by visionaries & developers</p>
+            <div class="flex flex-wrap justify-center items-center gap-x-8 md:gap-x-16 gap-y-6 font-extrabold text-lg md:text-xl text-gray-700 tracking-tighter">
+                <span class="hover:text-white transition-colors duration-500 cursor-default">NUANU</span>
+                <span class="hover:text-white transition-colors duration-500 cursor-default">ULAMAN</span>
+                <span class="hover:text-white transition-colors duration-500 cursor-default">BAMBOOLAB</span>
+                <span class="hover:text-white transition-colors duration-500 cursor-default">W ULUWATU</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAPTER 6: PARTNERSHIP MODELS -->
+    <section id="partnership" class="py-24 md:py-32 bg-[#FAFAFA] border-t border-gray-200">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="max-w-3xl mb-16">
+                <div class="inline-flex items-center gap-2 mb-6">
+                    <div class="w-8 h-[1px] bg-[#4B8B82]"></div>
+                    <span class="text-[#4B8B82] text-xs font-bold uppercase tracking-widest lang-switch" data-en="Work With Us" data-id="Bekerja Bersama Kami">Work With Us</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-light text-gray-900 tracking-tight mb-6 lang-switch" data-en="Scale with <span class='font-bold'>Fjäll.</span>" data-id="Berkembang bersama <span class='font-bold'>Fjäll.</span>">
+                    Scale with <span class="font-bold">Fjäll.</span>
+                </h2>
+                <p class="text-gray-500 text-lg font-light leading-relaxed lang-switch" data-en="We are actively seeking visionary partners, master developers, and regional leaders to scale our green technology globally. Choose the deployment model that aligns with your strategic vision." data-id="Kami secara aktif mencari mitra visioner, pengembang utama, dan pemimpin regional untuk menskalakan teknologi hijau kami secara global. Pilih model penerapan yang sejalan dengan visi strategis Anda.">
+                    We are actively seeking visionary partners, master developers, and regional leaders to scale our green technology globally. Choose the deployment model that aligns with your strategic vision.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Licensee Model -->
+                <div class="bg-white rounded-3xl p-8 lg:p-10 border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500 group flex flex-col">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-gray-50 flex items-center justify-center text-[#4B8B82] mb-6 md:mb-8 group-hover:bg-[#5CE5B4] group-hover:text-gray-900 transition-colors">
+                        <i data-lucide="globe" class="w-5 h-5 md:w-6 md:h-6"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-2 lang-switch" data-en="Licensee Model" data-id="Model Lisensi">Licensee Model</h3>
+                    <h4 class="text-[#4B8B82] text-xs md:text-sm font-semibold mb-4 md:mb-6 lang-switch" data-en="Own the Future of Construction" data-id="Miliki Masa Depan Konstruksi">Own the Future of Construction</h4>
+                    <p class="text-gray-500 text-sm md:text-base font-light leading-relaxed mb-6 md:mb-8 flex-grow lang-switch" data-en="Secure exclusive regional rights to manufacture and distribute Fjäll's proprietary PIR panels and BEMMELS technology. We provide the facility blueprint, rigorous training, and seamless supply chain access." data-id="Amankan hak regional eksklusif untuk memproduksi dan mendistribusikan panel PIR eksklusif Fjäll dan teknologi BEMMELS. Kami menyediakan cetak biru fasilitas, pelatihan ketat, dan akses rantai pasokan yang mulus.">
+                        Secure exclusive regional rights to manufacture and distribute Fjäll's proprietary PIR panels and BEMMELS technology. We provide the facility blueprint, rigorous training, and seamless supply chain access.
+                    </p>
+                    <div class="pt-5 md:pt-6 border-t border-gray-100">
+                        <p class="text-[9px] md:text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 lang-switch" data-en="Ideal Partner" data-id="Mitra Ideal">Ideal Partner</p>
+                        <p class="text-xs md:text-sm font-semibold text-gray-900 lang-switch" data-en="Established Manufacturers & Regional Franchisers" data-id="Produsen Mapan & Pewaralaba Regional">Established Manufacturers & Regional Franchisers</p>
+                    </div>
+                </div>
+
+                <!-- Custom Builds & JVs -->
+                <div class="bg-white rounded-3xl p-8 lg:p-10 border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500 group flex flex-col">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-gray-50 flex items-center justify-center text-[#4B8B82] mb-6 md:mb-8 group-hover:bg-[#5CE5B4] group-hover:text-gray-900 transition-colors">
+                        <i data-lucide="building" class="w-5 h-5 md:w-6 md:h-6"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-2 lang-switch" data-en="Custom Builds" data-id="Bangunan Kustom">Custom Builds</h3>
+                    <h4 class="text-[#4B8B82] text-xs md:text-sm font-semibold mb-4 md:mb-6 lang-switch" data-en="Co-Create Landmark Developments" data-id="Ciptakan Bersama Pengembangan Tengara">Co-Create Landmark Developments</h4>
+                    <p class="text-gray-500 text-sm md:text-base font-light leading-relaxed mb-6 md:mb-8 flex-grow lang-switch" data-en="Partner with our in-house architectural and engineering teams to bring high-yield, complex developments to life. From eco-luxury resorts to sustainable commercial hubs, we provide end-to-end design and on-site assembly." data-id="Bermitra dengan tim arsitektur dan teknik internal kami untuk mewujudkan pengembangan kompleks berimbal hasil tinggi. Dari resor mewah ramah lingkungan hingga pusat komersial berkelanjutan, kami menyediakan desain ujung-ke-ujung dan perakitan di lokasi.">
+                        Partner with our in-house architectural and engineering teams to bring high-yield, complex developments to life. From eco-luxury resorts to sustainable commercial hubs, we provide end-to-end design and on-site assembly.
+                    </p>
+                    <div class="pt-5 md:pt-6 border-t border-gray-100">
+                        <p class="text-[9px] md:text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 lang-switch" data-en="Ideal Partner" data-id="Mitra Ideal">Ideal Partner</p>
+                        <p class="text-xs md:text-sm font-semibold text-gray-900 lang-switch" data-en="Private Developers & Real Estate Funds" data-id="Pengembang Swasta & Dana Real Estat">Private Developers & Real Estate Funds</p>
+                    </div>
+                </div>
+
+                <!-- Global Export -->
+                <div class="bg-white rounded-3xl p-8 lg:p-10 border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500 group flex flex-col">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-gray-50 flex items-center justify-center text-[#4B8B82] mb-6 md:mb-8 group-hover:bg-[#5CE5B4] group-hover:text-gray-900 transition-colors">
+                        <i data-lucide="ship" class="w-5 h-5 md:w-6 md:h-6"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-2 lang-switch" data-en="Global Export" data-id="Ekspor Global">Global Export</h3>
+                    <h4 class="text-[#4B8B82] text-xs md:text-sm font-semibold mb-4 md:mb-6 lang-switch" data-en="Precision Engineering, Shipped Worldwide" data-id="Rekayasa Presisi, Dikirim ke Seluruh Dunia">Precision Engineering, Shipped Worldwide</h4>
+                    <p class="text-gray-500 text-sm md:text-base font-light leading-relaxed mb-6 md:mb-8 flex-grow lang-switch" data-en="Source flat-packed, highly resilient structural kits directly from our Indonesian manufacturing hub. Benefit from our ultra-lightweight logistics and deploy our specialist assembly teams to construct your project anywhere." data-id="Dapatkan kit struktural kemasan datar dan sangat tangguh langsung dari pusat manufaktur kami di Indonesia. Manfaatkan logistik kami yang sangat ringan dan kerahkan tim perakitan spesialis kami untuk membangun proyek Anda di mana saja.">
+                        Source flat-packed, highly resilient structural kits directly from our Indonesian manufacturing hub. Benefit from our ultra-lightweight logistics and deploy our specialist assembly teams to construct your project anywhere.
+                    </p>
+                    <div class="pt-5 md:pt-6 border-t border-gray-100">
+                        <p class="text-[9px] md:text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 lang-switch" data-en="Ideal Partner" data-id="Mitra Ideal">Ideal Partner</p>
+                        <p class="text-xs md:text-sm font-semibold text-gray-900 lang-switch" data-en="International Buyers & Government Entities" data-id="Pembeli Internasional & Entitas Pemerintah">International Buyers & Government Entities</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAPTER 7: CONTACT / CTA -->
+    <section id="contact" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-6 lg:px-12">
+            <!-- CTA Card -->
+            <div class="bg-[#0B0F19] rounded-[2.5rem] overflow-hidden relative">
+                <!-- Decorative Glows -->
+                <div class="absolute top-0 right-0 w-96 h-96 rounded-full bg-[#5CE5B4] opacity-[0.07] blur-[80px]"></div>
+                <div class="absolute bottom-0 left-0 w-96 h-96 rounded-full bg-[#4B8B82] opacity-[0.1] blur-[80px]"></div>
+                
+                <div class="p-8 md:p-16 lg:p-20 relative z-10 flex flex-col md:flex-row items-center justify-between gap-12">
+                    <div class="w-full md:w-1/2 text-center md:text-left">
+                        <h2 class="text-4xl md:text-5xl font-light text-white tracking-tight mb-4 lang-switch" data-en="Ready to <span class='font-bold'>Build?</span>" data-id="Siap <span class='font-bold'>Membangun?</span>">
+                            Ready to <span class="font-bold">Build?</span>
+                        </h2>
+                        <p class="text-gray-400 font-light lang-switch" data-en="Connect with our specialist teams in Indonesia or Japan." data-id="Terhubung dengan tim spesialis kami di Indonesia atau Jepang.">Connect with our specialist teams in Indonesia or Japan.</p>
+                    </div>
+                    
+                    <div class="w-full md:w-1/2 flex flex-col gap-4">
+                        <a href="mailto:hello@fjallgreentech.com" class="flex items-center justify-between p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group backdrop-blur-sm">
+                            <div>
+                                <p class="text-[#5CE5B4] text-[10px] font-bold uppercase tracking-widest mb-1">Indonesia HQ</p>
+                                <p class="text-white font-light text-lg lang-switch" data-en="Contact Jakarta Team" data-id="Hubungi Tim Jakarta">Contact Jakarta Team</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white group-hover:bg-[#5CE5B4] group-hover:text-black group-hover:border-[#5CE5B4] transition-colors">
+                                <i data-lucide="mail" class="w-4 h-4"></i>
+                            </div>
+                        </a>
+                        <a href="mailto:japan@fjallgreentech.com" class="flex items-center justify-between p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group backdrop-blur-sm">
+                            <div>
+                                <p class="text-[#5CE5B4] text-[10px] font-bold uppercase tracking-widest mb-1">Japan Office</p>
+                                <p class="text-white font-light text-lg lang-switch" data-en="Contact Fukuoka Team" data-id="Hubungi Tim Fukuoka">Contact Fukuoka Team</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white group-hover:bg-[#5CE5B4] group-hover:text-black group-hover:border-[#5CE5B4] transition-colors">
+                                <i data-lucide="mail" class="w-4 h-4"></i>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-gray-100 pt-12 pb-8">
+        <div class="container mx-auto px-6 lg:px-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <h2 class="text-lg font-black tracking-tighter uppercase flex flex-col leading-none text-gray-900">
+                    FJÄLL
+                    <span class="text-[#4B8B82] text-[0.55rem] tracking-[0.25em] font-bold mt-0.5">GREEN TECH</span>
+                </h2>
+            </div>
+            <p class="text-gray-400 text-xs font-medium">
+                © 2026 Fjäll Green Tech.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Solutions Modal (Glassmorphic Dark Mode) -->
+    <div id="solution-modal" class="fixed inset-0 z-[100] flex items-center justify-center hidden opacity-0 transition-opacity duration-300 px-4">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm cursor-pointer" onclick="closeModal()"></div>
+        
+        <!-- Modal Content -->
+        <div class="relative w-full max-w-4xl bg-[#0B0F19] rounded-[2rem] border border-white/10 overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300 flex flex-col max-h-[90vh]" id="modal-content">
+            
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 bg-black/40 hover:bg-black text-white rounded-full flex items-center justify-center z-20 transition-colors backdrop-blur-md border border-white/10">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Image Header -->
+            <div class="h-56 md:h-80 w-full relative shrink-0">
+                <img id="modal-img" src="" alt="Solution Image" class="w-full h-full object-cover opacity-80" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0B0F19] via-[#0B0F19]/40 to-transparent"></div>
+            </div>
+
+            <!-- Scrollable Content -->
+            <div class="p-6 md:p-10 -mt-16 md:-mt-20 relative z-10 overflow-y-auto no-scrollbar flex-grow">
+                <h3 id="modal-title" class="text-2xl md:text-4xl lg:text-5xl font-light text-white mb-4 md:mb-6 lang-switch" data-en="" data-id=""></h3>
+                <p id="modal-desc" class="text-gray-400 font-light leading-relaxed mb-8 md:mb-10 text-sm md:text-lg max-w-3xl lang-switch" data-en="" data-id=""></p>
+
+                <!-- Project Range & Target Market -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                    <!-- Project Range -->
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-4 md:p-5 backdrop-blur-sm">
+                        <div class="flex items-center gap-2 mb-2 md:mb-3">
+                            <div class="w-5 h-5 md:w-6 md:h-6 rounded-md bg-[#5CE5B4]/10 flex items-center justify-center">
+                                <i data-lucide="bar-chart-3" class="w-3 h-3 text-[#5CE5B4]"></i>
+                            </div>
+                            <h4 class="text-[9px] md:text-[10px] font-bold uppercase tracking-widest text-[#5CE5B4] lang-switch" data-en="Project Range" data-id="Rentang Proyek">Project Range</h4>
+                        </div>
+                        <p id="modal-range" class="text-white text-xs md:text-sm font-medium lang-switch" data-en="" data-id=""></p>
+                    </div>
+                    
+                    <!-- Target Market -->
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-4 md:p-5 backdrop-blur-sm">
+                        <div class="flex items-center gap-2 mb-2 md:mb-3">
+                            <div class="w-5 h-5 md:w-6 md:h-6 rounded-md bg-[#5CE5B4]/10 flex items-center justify-center">
+                                <i data-lucide="target" class="w-3 h-3 text-[#5CE5B4]"></i>
+                            </div>
+                            <h4 class="text-[9px] md:text-[10px] font-bold uppercase tracking-widest text-[#5CE5B4] lang-switch" data-en="Target Market" data-id="Target Pasar">Target Market</h4>
+                        </div>
+                        <p id="modal-market" class="text-white text-xs md:text-sm font-medium leading-relaxed lang-switch" data-en="" data-id=""></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vanilla Javascript Logic -->
+    <script>
+        // Thin-line PropTech Icons
+        lucide.createIcons({
+            attrs: { 'stroke-width': 1.5 }
+        });
+
+        // Language Toggle Logic
+        let currentLang = 'en';
+        function setLang(lang) {
+            currentLang = lang;
+            
+            // Update Text
+            document.querySelectorAll('.lang-switch').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if(text) el.innerHTML = text;
+            });
+            
+            // Update Nav Toggle UI (Desktop & Mobile)
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                if(btn.getAttribute('data-lang') === lang) {
+                    btn.classList.remove('text-white/50', 'text-white/30');
+                    btn.classList.add('text-[#5CE5B4]');
+                } else {
+                    btn.classList.remove('text-[#5CE5B4]');
+                    btn.classList.add('text-white/50');
+                }
+            });
+        }
+
+        // Modal Logic & Data
+        const solutionsData = {
+            affordable: {
+                img: "https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1200&q=80",
+                title_en: "Scalable & Resilient Solutions",
+                title_id: "Solusi Berskala & Tangguh",
+                desc_en: "Addressing the global housing shortage with rapid deployment and uncompromising durability. We leverage mass-production efficiencies to partner with governments and NGOs, delivering high-volume housing without sacrificing structural integrity.",
+                desc_id: "Mengatasi kekurangan perumahan global dengan penyebaran cepat dan daya tahan tanpa kompromi. Kami memanfaatkan efisiensi produksi massal untuk bermitra dengan pemerintah dan LSM, menghadirkan perumahan bervolume tinggi tanpa mengorbankan integritas struktural.",
+                range_en: "100 - 5,000+ Units",
+                range_id: "100 - 5.000+ Unit",
+                market_en: "Governments, NGOs, Disaster Relief, Mass Housing Developers",
+                market_id: "Pemerintah, LSM, Bantuan Bencana, Pengembang Perumahan Massal"
+            },
+            midrange: {
+                img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
+                title_en: "Premium Residential & Commercial",
+                title_id: "Komersial & Residensial Premium",
+                desc_en: "The perfect equilibrium of architectural elegance and modular efficiency. Ideal for private developers, medium-scale commercial facilities, and boutique accommodation demanding both speed and aesthetic appeal.",
+                desc_id: "Keseimbangan sempurna antara keanggunan arsitektur dan efisiensi modular. Ideal untuk pengembang swasta, fasilitas komersial skala menengah, dan akomodasi butik yang menuntut kecepatan dan daya tarik estetika.",
+                range_en: "10 - 500+ Units",
+                range_id: "10 - 500+ Unit",
+                market_en: "Private Developers, Boutique Hotels, Commercial Hubs",
+                market_id: "Pengembang Swasta, Hotel Butik, Pusat Komersial"
+            },
+            luxury: {
+                img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
+                title_en: "High-End Architectural Estates",
+                title_id: "Kawasan Arsitektur Kelas Atas",
+                desc_en: "Uncompromising luxury built with precision engineering. We collaborate with esteemed architects to deliver high-end villas and premium oceanfront estates that redefine sustainable, elite living.",
+                desc_id: "Kemewahan tanpa kompromi yang dibangun dengan rekayasa presisi. Kami berkolaborasi dengan arsitek terkemuka untuk menghadirkan vila mewah dan kawasan tepi laut premium yang mendefinisikan ulang kehidupan elit yang berkelanjutan.",
+                range_en: "$1M - $15M+ per development",
+                range_id: "$1M - $15M+ per pengembangan",
+                market_en: "High-Net-Worth Individuals, Luxury Real Estate Developers, 5-Star Resorts",
+                market_id: "Individu Kekayaan Bersih Tinggi, Pengembang Real Estat Mewah, Resor Bintang 5"
+            },
+            bespoke: {
+                img: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=80",
+                title_en: "Visionary & Avant-Garde",
+                title_id: "Visioner & Avant-Garde",
+                desc_en: "Pushing the boundaries of what is possible. Tailored for highly unique, challenging, and visionary structures. From 360-degree IMAX domes to flowing bamboo eco-resorts, if you can imagine it, we can engineer it.",
+                desc_id: "Mendorong batas kemungkinan. Disesuaikan untuk struktur yang sangat unik, menantang, dan visioner. Dari kubah IMAX 360 derajat hingga resor ramah lingkungan bambu yang mengalir, jika Anda bisa membayangkannya, kami bisa merekayasanya.",
+                range_en: "Custom valuation based on architectural complexity",
+                range_id: "Penilaian khusus berdasarkan kompleksitas arsitektur",
+                market_en: "Visionary Architects, Eco-Tourism Retreats, Landmark Developments",
+                market_id: "Arsitek Visioner, Retret Ekowisata, Pengembangan Tengara"
+            }
+        };
+
+        const modal = document.getElementById('solution-modal');
+        const modalContent = document.getElementById('modal-content');
+
+        function openModal(type) {
+            const data = solutionsData[type];
+            if(!data) return;
+
+            // Set Image
+            document.getElementById('modal-img').src = data.img;
+
+            // Set Language Data Attributes for static elements
+            const titleEl = document.getElementById('modal-title');
+            titleEl.setAttribute('data-en', data.title_en || '');
+            titleEl.setAttribute('data-id', data.title_id || '');
+
+            const descEl = document.getElementById('modal-desc');
+            descEl.setAttribute('data-en', data.desc_en || '');
+            descEl.setAttribute('data-id', data.desc_id || '');
+
+            // Set Project Range and Target Market Data Attributes
+            const rangeEl = document.getElementById('modal-range');
+            rangeEl.setAttribute('data-en', data.range_en || '');
+            rangeEl.setAttribute('data-id', data.range_id || '');
+
+            const marketEl = document.getElementById('modal-market');
+            marketEl.setAttribute('data-en', data.market_en || '');
+            marketEl.setAttribute('data-id', data.market_id || '');
+
+            // Store active tier to trigger dynamic list generation during lang switch
+            modalContent.setAttribute('data-active-tier', type);
+
+            // Apply current language instantly (this also populates the breakdown and case study dynamically)
+            setLang(currentLang);
+
+            // Show Modal
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            modal.classList.remove('hidden');
+            // Trigger animation slightly after display block
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = ''; // Restore scrolling
+                modalContent.removeAttribute('data-active-tier');
+            }, 300);
+        }
+
+        // Navbar Scroll Logic (Dark Transparent -> Solid Light)
+        const nav = document.getElementById('navbar');
+        const logoText = document.getElementById('logo-text');
+        const desktopLinks = document.querySelectorAll('.desktop-link');
+        const contactBtn = document.getElementById('contact-btn');
+        const menuIcon = document.getElementById('menu-icon');
+        const navDivider = document.getElementById('nav-divider');
+        const langContainer = document.getElementById('lang-container');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                // Scrolled State (White Nav)
+                nav.classList.remove('bg-black/10', 'backdrop-blur-lg', 'border-white/10');
+                nav.classList.add('bg-white', 'border-gray-100', 'shadow-sm');
+                
+                logoText.classList.remove('text-white');
+                logoText.classList.add('text-gray-900');
+                
+                desktopLinks.forEach(link => {
+                    link.classList.remove('text-white/80');
+                    link.classList.add('text-gray-600');
+                });
+
+                navDivider.classList.remove('bg-white/20');
+                navDivider.classList.add('bg-gray-200');
+
+                // Adjust Lang Container for Light Mode
+                langContainer.classList.remove('bg-white/5', 'border-white/10');
+                langContainer.classList.add('bg-gray-50', 'border-gray-200');
+                document.querySelectorAll('.lang-btn:not(.text-\\[\\#5CE5B4\\])').forEach(btn => {
+                    btn.classList.remove('text-white/50');
+                    btn.classList.add('text-gray-400');
+                });
+                langContainer.querySelector('span').classList.remove('text-white/30');
+                langContainer.querySelector('span').classList.add('text-gray-300');
+
+                contactBtn.classList.remove('bg-[#5CE5B4]', 'text-gray-900', 'hover:bg-white');
+                contactBtn.classList.add('bg-[#0B0F19]', 'text-white', 'hover:bg-[#4B8B82]');
+                contactBtn.classList.remove('tech-glow');
+
+                menuIcon.classList.remove('text-white');
+                menuIcon.classList.add('text-gray-900');
+            } else {
+                // Top State (Dark Glass Nav)
+                nav.classList.add('bg-black/10', 'backdrop-blur-lg', 'border-white/10');
+                nav.classList.remove('bg-white', 'border-gray-100', 'shadow-sm');
+                
+                logoText.classList.add('text-white');
+                logoText.classList.remove('text-gray-900');
+
+                desktopLinks.forEach(link => {
+                    link.classList.add('text-white/80');
+                    link.classList.remove('text-gray-600');
+                });
+
+                navDivider.classList.add('bg-white/20');
+                navDivider.classList.remove('bg-gray-200');
+
+                // Adjust Lang Container for Dark Mode
+                langContainer.classList.add('bg-white/5', 'border-white/10');
+                langContainer.classList.remove('bg-gray-50', 'border-gray-200');
+                document.querySelectorAll('.lang-btn:not(.text-\\[\\#5CE5B4\\])').forEach(btn => {
+                    btn.classList.add('text-white/50');
+                    btn.classList.remove('text-gray-400');
+                });
+                langContainer.querySelector('span').classList.add('text-white/30');
+                langContainer.querySelector('span').classList.remove('text-gray-300');
+
+                contactBtn.classList.add('bg-[#5CE5B4]', 'text-gray-900', 'hover:bg-white');
+                contactBtn.classList.remove('bg-[#0B0F19]', 'text-white', 'hover:bg-[#4B8B82]');
+                contactBtn.classList.add('tech-glow');
+
+                menuIcon.classList.add('text-white');
+                menuIcon.classList.remove('text-gray-900');
+            }
+        });
+
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinksNodes = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none', 'hidden');
+                mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
+                menuIcon.setAttribute('data-lucide', 'x');
+                // Ensure icon is white on dark overlay
+                menuIcon.classList.add('text-white');
+                menuIcon.classList.remove('text-gray-900');
+            } else {
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+                setTimeout(() => { if(!isMenuOpen) mobileMenu.classList.add('hidden'); }, 300);
+                menuIcon.setAttribute('data-lucide', 'menu');
+                // Revert icon color based on scroll
+                if (window.scrollY > 50) {
+                    menuIcon.classList.remove('text-white');
+                    menuIcon.classList.add('text-gray-900');
+                }
+            }
+            lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        mobileLinksNodes.forEach(link => {
+            link.addEventListener('click', () => {
+                if (isMenuOpen) toggleMenu();
+            });
+        });
+    </script>
+</body>
+</html>
