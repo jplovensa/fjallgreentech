@@ -62,9 +62,48 @@
         /* Hide scrollbar */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Cinematic Preloader Animations */
+        @keyframes cinematic-horizon {
+            0% { transform: scaleX(0) scaleY(0.5); opacity: 0; }
+            20% { transform: scaleX(0.15) scaleY(1); opacity: 1; box-shadow: 0 0 30px 2px rgba(92,229,180,0.8); }
+            60% { transform: scaleX(1) scaleY(0.2); opacity: 0; }
+            100% { transform: scaleX(1) scaleY(0); opacity: 0; }
+        }
+        
+        @keyframes cinematic-text {
+            0% { opacity: 0; transform: translateY(15px) scale(0.95); filter: blur(15px); }
+            25% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+            75% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+            100% { opacity: 0; transform: translateY(-15px) scale(1.05); filter: blur(10px); }
+        }
+
+        @keyframes cinematic-bg-glow {
+            0% { opacity: 0; transform: scale(0.8); }
+            30% { opacity: 1; transform: scale(1); }
+            75% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(1.1); }
+        }
     </style>
 </head>
 <body class="antialiased overflow-x-hidden text-gray-900 bg-white">
+
+    <!-- Cinematic Preloader -->
+    <div id="preloader" class="fixed inset-0 z-[10000] bg-[#070A0F] flex flex-col items-center justify-center overflow-hidden transition-all duration-[1200ms] ease-[cubic-bezier(0.7,0,0.2,1)] origin-center">
+        <!-- Deep ambient glow -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(92,229,180,0.1)_0%,transparent_40%)] opacity-0 animate-[cinematic-bg-glow_3s_ease-in-out_forwards]"></div>
+        
+        <!-- Horizon light beam -->
+        <div class="absolute top-1/2 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#5CE5B4] to-transparent origin-center opacity-0 animate-[cinematic-horizon_2.5s_cubic-bezier(0.16,1,0.3,1)_forwards]"></div>
+
+        <!-- Typography -->
+        <div class="relative z-10 flex flex-col items-center animate-[cinematic-text_3s_cubic-bezier(0.16,1,0.3,1)_forwards]">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase flex flex-col leading-none text-white text-center drop-shadow-[0_0_20px_rgba(255,255,255,0.1)]">
+                FJÄLL
+                <span class="text-[#5CE5B4] text-[0.6rem] md:text-[0.7rem] tracking-[0.4em] font-bold mt-3 opacity-90 drop-shadow-[0_0_12px_rgba(92,229,180,0.6)]">GREEN TECH</span>
+            </h1>
+        </div>
+    </div>
 
     <!-- Navigation (Glassmorphism PropTech Style) -->
     <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 bg-black/10 backdrop-blur-lg border-b border-white/10">
@@ -147,12 +186,12 @@
                     <span class="text-[#5CE5B4] font-semibold tracking-[0.2em] uppercase text-[10px] md:text-xs lang-switch" data-en="A New Era of Construction" data-id="Era Baru Konstruksi">A New Era of Construction</span>
                 </div>
                 
-                <h1 class="text-4xl sm:text-5xl md:text-7xl lg:text-[7rem] font-light text-white leading-[1.1] md:leading-[1.05] tracking-tight mb-6 md:mb-8 lang-switch" data-en="Precision Engineered.<br/>Sustainably Built." data-id="Konstruksi Presisi.<br/>Ramah Lingkungan.">
+                <h1 class="text-4xl sm:text-5xl md:text-7xl lg:text-[7rem] font-extrabold drop-shadow-2xl text-white leading-[1.1] md:leading-[1.05] tracking-tight mb-6 md:mb-8 lang-switch" data-en="Precision Engineered.<br/>Sustainably Built." data-id="Konstruksi Presisi.<br/>Ramah Lingkungan.">
                     Precision Engineered.<br/>Sustainably Built.
                 </h1>
                 
-                <p class="text-sm sm:text-base md:text-xl text-gray-400 font-light max-w-2xl mx-auto mb-10 md:mb-12 leading-relaxed px-2 sm:px-0 lang-switch" data-en="Redefining the global built environment through rapid, resilient, and eco-conscious modular architecture." data-id="Mendefinisikan ulang lingkungan binaan global melalui arsitektur modular yang cepat, tangguh, dan berkelanjutan.">
-                    Redefining the global built environment through rapid, resilient, and eco-conscious modular architecture.
+                <p class="text-sm sm:text-base md:text-xl text-gray-300 font-light max-w-2xl mx-auto mb-10 md:mb-12 leading-relaxed px-2 sm:px-0 lang-switch" data-en="Redefining the global built environment through rapid, resilient, and eco-conscious modular construction." data-id="Mendefinisikan ulang lingkungan binaan global melalui konstruksi modular yang cepat, tangguh, dan berkelanjutan.">
+                    Redefining the global built environment through rapid, resilient, and eco-conscious modular construction.
                 </p>
                 
                 <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
@@ -218,8 +257,8 @@
                 <h2 class="text-4xl md:text-5xl lg:text-6xl font-light text-white leading-[1.1] tracking-tight mb-8 lang-switch" data-en="Fjäll Green Tech for the <span class='font-bold text-[#5CE5B4]'>global market.</span>" data-id="Fjäll Green Tech untuk <span class='font-bold text-[#5CE5B4]'>pasar global.</span>">
                     Fjäll Green Tech for the <span class="font-bold text-[#5CE5B4]">global market.</span>
                 </h2>
-                <p class="text-xl md:text-3xl text-gray-300 font-light leading-relaxed mb-8 lang-switch" data-en="We are building the central hub for modular manufacturing for the global market." data-id="Kami sedang membangun pusat manufaktur modular untuk pasar global.">
-                    We are building the central hub for modular manufacturing for the global market.
+                <p class="text-xl md:text-3xl text-gray-300 font-light leading-relaxed mb-8 lang-switch" data-en="We are building the modular manufacturing hub for the global market." data-id="Kami sedang membangun pusat manufaktur modular untuk pasar global.">
+                    We are building the modular manufacturing hub for the global market.
                 </p>
                 <div class="space-y-6">
                     <p class="text-base text-gray-400 font-light leading-relaxed lang-switch" data-en="True sustainability is rooted in the soil it grows from. By sourcing our materials locally and establishing our manufacturing core deep within Indonesia, we are doing more than engineering buildings—we are elevating a nation." data-id="Keberlanjutan sejati berakar dari tanah tempatnya tumbuh. Dengan mengambil sumber material lokal dan mendirikan pusat manufaktur kami di Indonesia, kami melakukan lebih dari sekadar merancang bangunan—kami mengangkat martabat bangsa.">
@@ -568,28 +607,14 @@
                         <h2 class="text-4xl md:text-5xl font-light text-white tracking-tight mb-4 lang-switch" data-en="Ready to <span class='font-bold'>Build?</span>" data-id="Siap <span class='font-bold'>Membangun?</span>">
                             Ready to <span class="font-bold">Build?</span>
                         </h2>
-                        <p class="text-gray-400 font-light lang-switch" data-en="Connect with our specialist teams in Indonesia or Japan." data-id="Terhubung dengan tim spesialis kami di Indonesia atau Jepang.">Connect with our specialist teams in Indonesia or Japan.</p>
+                        <p class="text-gray-400 font-light lang-switch" data-en="Connect with our specialist teams to discuss bespoke architectural solutions for your next development." data-id="Terhubung dengan tim spesialis kami untuk mendiskusikan solusi arsitektur khusus untuk pengembangan Anda berikutnya.">Connect with our specialist teams to discuss bespoke architectural solutions for your next development.</p>
                     </div>
                     
-                    <div class="w-full md:w-1/2 flex flex-col gap-4">
-                        <a href="mailto:hello@fjallgreentech.com" class="flex items-center justify-between p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group backdrop-blur-sm">
-                            <div>
-                                <p class="text-[#5CE5B4] text-[10px] font-bold uppercase tracking-widest mb-1">Indonesia HQ</p>
-                                <p class="text-white font-light text-lg lang-switch" data-en="Contact Jakarta Team" data-id="Hubungi Tim Jakarta">Contact Jakarta Team</p>
-                            </div>
-                            <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white group-hover:bg-[#5CE5B4] group-hover:text-black group-hover:border-[#5CE5B4] transition-colors">
-                                <i data-lucide="mail" class="w-4 h-4"></i>
-                            </div>
-                        </a>
-                        <a href="mailto:japan@fjallgreentech.com" class="flex items-center justify-between p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group backdrop-blur-sm">
-                            <div>
-                                <p class="text-[#5CE5B4] text-[10px] font-bold uppercase tracking-widest mb-1">Japan Office</p>
-                                <p class="text-white font-light text-lg lang-switch" data-en="Contact Fukuoka Team" data-id="Hubungi Tim Fukuoka">Contact Fukuoka Team</p>
-                            </div>
-                            <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white group-hover:bg-[#5CE5B4] group-hover:text-black group-hover:border-[#5CE5B4] transition-colors">
-                                <i data-lucide="mail" class="w-4 h-4"></i>
-                            </div>
-                        </a>
+                    <div class="w-full md:w-1/2 flex items-center justify-center md:justify-end">
+                        <button onclick="openContactModal()" class="group px-8 py-4 md:px-10 md:py-5 rounded-full text-[#0B0F19] font-bold text-sm md:text-base tracking-wide transition-all duration-300 flex items-center justify-center gap-3 bg-[#5CE5B4] hover:bg-white tech-glow w-full sm:w-auto">
+                            <span class="lang-switch" data-en="Place a Query" data-id="Kirim Pertanyaan">Place a Query</span> 
+                            <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -662,8 +687,79 @@
         </div>
     </div>
 
+    <!-- Contact Form Modal (Glassmorphic Dark Mode) -->
+    <div id="contact-modal" class="fixed inset-0 z-[100] flex items-center justify-center hidden opacity-0 transition-opacity duration-300 px-4">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm cursor-pointer" onclick="closeContactModal()"></div>
+        
+        <!-- Modal Content -->
+        <div class="relative w-full max-w-lg bg-[#0B0F19] rounded-[2rem] border border-white/10 overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300 flex flex-col max-h-[90vh]" id="contact-modal-content">
+            
+            <button onclick="closeContactModal()" class="absolute top-4 right-4 w-10 h-10 bg-white/5 hover:bg-white/10 text-white rounded-full flex items-center justify-center z-20 transition-colors backdrop-blur-md border border-white/10">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="p-8 md:p-10 relative z-10 overflow-y-auto no-scrollbar flex-grow">
+                <div class="mb-8 text-center mt-4">
+                    <h3 class="text-3xl font-light text-white mb-2 lang-switch" data-en="Let's Talk" data-id="Mari Berdiskusi">Let's Talk</h3>
+                    <p class="text-gray-400 font-light text-sm lang-switch" data-en="Tell us about your visionary project." data-id="Ceritakan tentang proyek visioner Anda.">Tell us about your visionary project.</p>
+                </div>
+
+                <form class="space-y-5" onsubmit="event.preventDefault(); closeContactModal(); alert('Thank you! Your query has been submitted.');">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-[#5CE5B4] mb-2 lang-switch" data-en="Full Name" data-id="Nama Lengkap">Full Name</label>
+                        <input type="text" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#5CE5B4] transition-colors placeholder-gray-600 font-light" placeholder="John Doe">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-[#5CE5B4] mb-2 lang-switch" data-en="Email Address" data-id="Alamat Email">Email Address</label>
+                        <input type="email" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#5CE5B4] transition-colors placeholder-gray-600 font-light" placeholder="john@example.com">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-[#5CE5B4] mb-2 lang-switch" data-en="Project Interest" data-id="Minat Proyek">Project Interest</label>
+                        <div class="relative">
+                            <select class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#5CE5B4] transition-colors appearance-none font-light cursor-pointer">
+                                <option value="affordable" class="bg-[#0B0F19] text-white lang-switch" data-en="Scalable & Resilient (Affordable)" data-id="Berskala & Tangguh (Terjangkau)">Scalable & Resilient (Affordable)</option>
+                                <option value="midrange" class="bg-[#0B0F19] text-white lang-switch" data-en="Premium Residential & Commercial" data-id="Komersial & Residensial Premium">Premium Residential & Commercial</option>
+                                <option value="luxury" class="bg-[#0B0F19] text-white lang-switch" data-en="High-End Architectural Estates" data-id="Kawasan Arsitektur Kelas Atas">High-End Architectural Estates</option>
+                                <option value="bespoke" class="bg-[#0B0F19] text-white lang-switch" data-en="Visionary & Avant-Garde (Bespoke)" data-id="Visioner & Avant-Garde (Khusus)">Visionary & Avant-Garde (Bespoke)</option>
+                                <option value="licensee" class="bg-[#0B0F19] text-white lang-switch" data-en="Licensee Partnership" data-id="Kemitraan Lisensi">Licensee Partnership</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-[#5CE5B4] mb-2 lang-switch" data-en="Message details" data-id="Detail Pesan">Message details</label>
+                        <textarea required rows="4" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#5CE5B4] transition-colors placeholder-gray-600 font-light resize-none" placeholder="Tell us about your location, scale, and timeline..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full py-4 rounded-xl text-[#0B0F19] font-bold tracking-wide transition-all duration-300 bg-[#5CE5B4] hover:bg-white mt-4 lang-switch" data-en="Submit Query" data-id="Kirim Pertanyaan">
+                        Submit Query
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <!-- Vanilla Javascript Logic -->
     <script>
+        // Cinematic Preloader Logic
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            // Wait for the cinematic sequence to reach its fade-out phase (around 2.6s)
+            setTimeout(() => {
+                // Smooth exit transition for the overlay background
+                preloader.style.opacity = '0';
+                preloader.style.transform = 'scale(1.05)';
+                preloader.style.pointerEvents = 'none';
+                preloader.style.backdropFilter = 'blur(10px)'; // Adds a nice defocus as it fades
+                
+                // Remove from DOM after the transition completes
+                setTimeout(() => {
+                    if(preloader) preloader.remove();
+                }, 1200);
+            }, 2600); 
+        });
+
         // Thin-line PropTech Icons
         lucide.createIcons({
             attrs: { 'stroke-width': 1.5 }
@@ -793,6 +889,33 @@
                 modal.classList.add('hidden');
                 document.body.style.overflow = ''; // Restore scrolling
                 modalContent.removeAttribute('data-active-tier');
+            }, 300);
+        }
+
+        // Contact Modal Logic
+        const contactModal = document.getElementById('contact-modal');
+        const contactModalContent = document.getElementById('contact-modal-content');
+
+        function openContactModal() {
+            setLang(currentLang); // Ensure inputs translate instantly
+            document.body.style.overflow = 'hidden'; 
+            contactModal.classList.remove('hidden');
+            setTimeout(() => {
+                contactModal.classList.remove('opacity-0');
+                contactModalContent.classList.remove('scale-95');
+                contactModalContent.classList.add('scale-100');
+            }, 10);
+            // Re-render lucide icons inside select box
+            lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });
+        }
+
+        function closeContactModal() {
+            contactModal.classList.add('opacity-0');
+            contactModalContent.classList.remove('scale-100');
+            contactModalContent.classList.add('scale-95');
+            setTimeout(() => {
+                contactModal.classList.add('hidden');
+                document.body.style.overflow = ''; 
             }, 300);
         }
 
